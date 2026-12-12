@@ -99,7 +99,35 @@ OBSIDIAN_EXTRA_FLAGS="--disable-gpu" obsidian
   ```
 - **Mixed-DPI multi-monitor scaling:** On Ubuntu 26.04 GNOME with `xwayland-native-scaling` enabled, single-display and matching-scale multi-monitor setups render crisply under XWayland. If you use mixed-DPI monitors and do not rely on Fcitx5, you can try `OBSIDIAN_OZONE_PLATFORM=wayland`.
 
+## Vault Management & Multi-Device Sync
+
+To manage a single unified vault across **Ubuntu Desktop, macOS, and Android** using **private GitLab** (with **Google Drive** links for large ~250 MB attachments), run [`init-vault.sh`](init-vault.sh):
+
+```bash
+./init-vault.sh "/path/to/Obsidian Vault" --remote git@gitlab.com:<username>/<vault-repo>.git
+```
+
+It initializes Git (`main`), configures Unicode/CJK filename display, installs a conflict-free & token-safe `.gitignore` (preserving `.obsidian/plugins/obsidian-git/data.json` locally), and adds a `.git/hooks/pre-commit` guard that blocks staging files larger than 10 MB. See [Vault Management & Multi-Device Sync Guide](doc/spec/vault-sync.md) for the full Ubuntu, macOS, and Android setup.
+
+## FAQ & Quick Tips
+
+- **Where is my current Obsidian vault directory on Ubuntu?**
+  Check `~/.config/obsidian/obsidian.json` for registered vault paths (keep quotes around paths with spaces, e.g., `"~/Documents/Obsidian Vault"`).
+- **How do I open the Command Palette?**
+  - **Ubuntu Desktop:** `Ctrl + P` (or click the `>_` icon on the left ribbon)
+  - **macOS:** `Cmd + P`
+  - **Android:** Swipe down from the top of the note area (or tap `≡` → **Command palette**)
+- **Adding a MacBook (macOS):**
+  Clone via GitLab SSH into a folder **not** synced by iCloud Drive (avoid iCloud-synced `~/Documents` to prevent `.git` corruption, e.g., use `~/Obsidian/Vault`), then run `./init-vault.sh ~/Obsidian/Vault` once on the MacBook to install the local >10 MB pre-commit hook.
+- **Android push auth failed or stuck at `Initializing fetch`:**
+  1. Force-close Obsidian on Android and reopen it (clears stuck `isomorphic-git` state).
+  2. Verify **Settings → Git → Authentication**: use your GitLab username (no `@`) for a **Personal Access Token**, or **`oauth2`** (with **Maintainer** role) for a **Project Access Token**, with **`write_repository`** scope and an `https://gitlab.com/.../*.git` remote.
+  3. If it still hangs, delete `.git/index.lock` inside the vault folder using Android's Files app (with hidden files enabled).
+- **Previewing a standalone `.md` file outside a vault:**
+  Obsidian is strictly vault-based and cannot open arbitrary standalone `.md` files directly. Use a standalone viewer (VS Code `Ctrl+Shift+V`, `apostrophe`, `ghostwriter`, or `glow`), or symlink the external file into a `.gitignore`d `scratch/` folder inside your vault.
+
 ## Documentation
 
 - [Design Decisions & Trade-offs](doc/spec/design-decisions.md)
 - [Implementation Plan & Verification Spec](doc/spec/implementation-plan.md)
+- [Vault Management & Multi-Device Sync Guide](doc/spec/vault-sync.md)
