@@ -125,9 +125,12 @@ It initializes Git (`main`), configures Unicode/CJK filename display, installs a
   3. If it still hangs, delete `.git/index.lock` inside the vault folder using Android's Files app (with hidden files enabled).
 - **Previewing a standalone `.md` file outside a vault:**
   Obsidian is strictly vault-based and cannot open arbitrary standalone `.md` files directly. Use a standalone viewer (VS Code `Ctrl+Shift+V`, `apostrophe`, `ghostwriter`, or `glow`), or symlink the external file into a `.gitignore`d `scratch/` folder inside your vault.
+- **Importing notes from Notion & rearranging files:**
+  Use Obsidian's official **Importer** plugin with the **Notion (API)** connection (converts databases to Obsidian Bases `.base` + YAML properties), pause `obsidian-git` auto-sync during import, and rearrange root-level files **inside Obsidian** with **Settings → Files and links → Automatically update internal links** turned **ON** so all links stay intact. See [Importing Notes from Notion to Obsidian](doc/spec/notion-import.md).
 
 ## Documentation
 
 - [Design Decisions & Trade-offs](doc/spec/design-decisions.md)
 - [Implementation Plan & Verification Spec](doc/spec/implementation-plan.md)
 - [Vault Management & Multi-Device Sync Guide](doc/spec/vault-sync.md)
+- [Importing Notes from Notion to Obsidian](doc/spec/notion-import.md)
