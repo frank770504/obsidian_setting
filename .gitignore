@@ -1,0 +1,9 @@
+# Downloaded AppImage binaries (keep large binaries out of Git)
+*.AppImage
+
+# Temporary files & editor backups
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
