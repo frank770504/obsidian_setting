@@ -128,9 +128,20 @@ It initializes Git (`main`), configures Unicode/CJK filename display, installs a
 - **Importing notes from Notion & rearranging files:**
   Use Obsidian's official **Importer** plugin with the **Notion (API)** connection (converts databases to Obsidian Bases `.base` + YAML properties), pause `obsidian-git` auto-sync during import, and rearrange root-level files **inside Obsidian** with **Settings → Files and links → Automatically update internal links** turned **ON** so all links stay intact. See [Importing Notes from Notion to Obsidian](doc/spec/notion-import.md).
 
+## Vim Mode & Keybindings
+
+To enable a minimal, plugin-free Vim editing setup across **Ubuntu Desktop and macOS** (built-in Vim key bindings + **Vimrc Support** + [`obsidian.vimrc`](obsidian.vimrc)):
+
+```bash
+cp obsidian.vimrc "/path/to/Obsidian Vault/.obsidian.vimrc"
+```
+
+Then enable **Settings → Editor → Vim key bindings** and the **Vimrc Support** community plugin, and restart Obsidian. This flavor keeps standard `<Esc>`, maps wrapped-line `j`/`k` (`gj`/`gk`), ports core `<Space>` editing/centering motions (`<Space>sd`, `J`, `<C-d>`/`<C-u>`, `n`/`N`, `<Space>o`/`<Space>O`, `<Space>d`/`<Space>dp`), and binds `gt`/`gT`, `<C-o>`/`<C-i>`, and `gd` for tab and note navigation. See [Vim Mode & Keybindings Guide](doc/spec/vim-mode.md) for details, built-in shortcuts, and CodeMirror Vim compatibility notes.
+
 ## Documentation
 
 - [Design Decisions & Trade-offs](doc/spec/design-decisions.md)
 - [Implementation Plan & Verification Spec](doc/spec/implementation-plan.md)
 - [Vault Management & Multi-Device Sync Guide](doc/spec/vault-sync.md)
 - [Importing Notes from Notion to Obsidian](doc/spec/notion-import.md)
+- [Vim Mode & Keybindings Guide](doc/spec/vim-mode.md)
