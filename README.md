@@ -1,8 +1,47 @@
 # Obsidian Desktop Setup for Ubuntu 26.04 LTS
 
-A self-contained, FUSE-free Bash setup script ([`setup-obsidian.sh`](setup-obsidian.sh)) that installs an official Obsidian `.AppImage` as a native-feeling desktop application on **Ubuntu 26.04 LTS (GNOME on Wayland + Fcitx5)**.
+Install an official Obsidian build as a native-feeling desktop application on **Ubuntu 26.04 LTS (GNOME on Wayland + Fcitx5)**, with reliable Fcitx5 input.
 
-## Why This Script?
+Two installation methods are provided. Both produce the same effective layout — the app under `/opt/Obsidian` (covered by Ubuntu's stock AppArmor profile) and a Fcitx5-scoping launcher at `/usr/local/bin/obsidian`:
+
+| Method | Script | When to use |
+| --- | --- | --- |
+| **Official `.deb` + Fcitx5 overlay** *(recommended)* | [`setup-obsidian-deb.sh`](setup-obsidian-deb.sh) | Package-managed (`apt`) install; Obsidian-scoped Fcitx5; a curated MIME list that avoids hijacking the system PDF/Markdown handlers. |
+| **AppImage installer** *(alternative)* | [`setup-obsidian.sh`](setup-obsidian.sh) | FUSE-free AppImage extraction with no `apt` package; fully self-contained. |
+
+## Installation
+
+### Method 1 — Official `.deb` + Fcitx5 overlay (recommended)
+
+The official Obsidian `.deb` already installs the app to `/opt/Obsidian`, its AppArmor profile, icons, and a desktop entry — but it launches Obsidian directly on Wayland (where GNOME routes input to IBus instead of Fcitx5) and advertises `application/pdf`/`text/markdown` as handlers. [`setup-obsidian-deb.sh`](setup-obsidian-deb.sh) layers a thin, non-invasive overlay on top of the package:
+
+1. Download the official `.deb` from [obsidian.md](https://obsidian.md/download) and install it:
+
+   ```bash
+   sudo apt install ./obsidian_*.deb
+   ```
+
+2. Install the Fcitx5/XWayland overlay:
+
+   ```bash
+   sudo ./setup-obsidian-deb.sh
+   ```
+
+The overlay adds exactly two files — a launcher wrapper at `/usr/local/bin/obsidian` and a shadowing desktop entry at `/usr/local/share/applications/md.obsidian.Obsidian.desktop` — and never modifies package-owned files. A post-install self-check confirms the overlay is the active launcher.
+
+Remove the overlay (the `.deb` package and `/opt/Obsidian` are left untouched):
+
+```bash
+sudo ./setup-obsidian-deb.sh --uninstall
+```
+
+See the [Official `.deb` + Fcitx5 Overlay spec](doc/spec/deb-install.md) for details.
+
+### Method 2 — AppImage installer (alternative)
+
+A self-contained, FUSE-free Bash script ([`setup-obsidian.sh`](setup-obsidian.sh)) that extracts an official Obsidian `.AppImage` and installs it without `apt`. See **Why This Script?**, **Prerequisites**, and **Quick Start** below.
+
+## Why This Script? (AppImage method)
 
 Running an Obsidian AppImage directly on Ubuntu 26.04 LTS runs into several friction points out of the box:
 
@@ -11,7 +50,7 @@ Running an Obsidian AppImage directly on Ubuntu 26.04 LTS runs into several fric
 - **GNOME Dock icon mismatch:** Without the exact `StartupWMClass=md.obsidian.Obsidian` in the `.desktop` entry and properly installed `hicolor` icons, GNOME shows a duplicate or generic window icon.
 - **Fcitx5 on GNOME Wayland:** GNOME Mutter routes Wayland `text-input-v3` to its built-in IBus rather than Fcitx5. Launching Obsidian via XWayland (`--ozone-platform=x11`) with Obsidian-scoped Fcitx5 environment variables makes Fcitx5 work reliably while GNOME's `xwayland-native-scaling` keeps fractional scaling crisp.
 
-## Prerequisites
+## Prerequisites (AppImage method)
 
 - Ubuntu 26.04 LTS (or compatible Debian/Ubuntu desktop with GNOME)
 - Standard system utilities (preinstalled on Ubuntu Desktop):
@@ -20,7 +59,7 @@ Running an Obsidian AppImage directly on Ubuntu 26.04 LTS runs into several fric
   - `gtk-update-icon-cache`
 - An official Obsidian Linux AppImage downloaded from [obsidian.md](https://obsidian.md/download)
 
-## Quick Start
+## Quick Start (AppImage method)
 
 1. Download the official `Obsidian-<version>.AppImage` into this directory (or any directory of your choice).
 2. Run the setup script with `sudo`:
@@ -41,7 +80,7 @@ obsidian
 
 The source `.AppImage` file (including its permissions) is left completely untouched.
 
-## Upgrading & Uninstalling
+## Upgrading & Uninstalling (AppImage method)
 
 ### Upgrade to a newer AppImage
 
@@ -142,6 +181,7 @@ Then enable **Settings → Editor → Vim key bindings** and the **Vimrc Support
 
 - [Design Decisions & Trade-offs](doc/spec/design-decisions.md)
 - [Implementation Plan & Verification Spec](doc/spec/implementation-plan.md)
+- [Official `.deb` + Fcitx5 Overlay](doc/spec/deb-install.md)
 - [Vault Management & Multi-Device Sync Guide](doc/spec/vault-sync.md)
 - [Importing Notes from Notion to Obsidian](doc/spec/notion-import.md)
 - [Vim Mode & Keybindings Guide](doc/spec/vim-mode.md)
